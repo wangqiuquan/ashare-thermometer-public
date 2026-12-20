@@ -39,7 +39,7 @@ function GaugeSvg({ temp, tone, regime }: { temp: number; tone: MarketSnapshot['
 
   return (
     <div className="gauge-wrap">
-      <svg viewBox="0 0 280 164" className="gauge-svg" role="img" aria-label={`市场温度 ${clamped.toFixed(1)} 度 ${regime}`}>
+      <svg viewBox="0 0 280 194" className="gauge-svg" role="img" aria-label={`市场温度 ${clamped.toFixed(1)} 度 ${regime}`}>
         {arcSegment(0, 20, '#0284c7')}
         {arcSegment(20, 40, '#0891b2')}
         {arcSegment(40, 60, '#16a34a')}
@@ -78,10 +78,10 @@ function GaugeSvg({ temp, tone, regime }: { temp: number; tone: MarketSnapshot['
         <circle cx={cx} cy={cy} r="7" fill="#0f172a" />
         <circle cx={cx} cy={cy} r="3" fill="#ffffff" />
 
-        <text x={cx} y={cy - 28} textAnchor="middle" className="gauge-score" fill={color}>
+        <text x={cx} y={cy + 34} textAnchor="middle" className="gauge-score" fill={color}>
           {clamped.toFixed(1)}°
         </text>
-        <text x={cx} y={cy + 24} textAnchor="middle" fontSize="12" fill="#64748b">
+        <text x={cx} y={cy + 53} textAnchor="middle" fontSize="11.5" fill="#64748b">
           极寒 · 偏冷 · 均衡 · 偏热 · 过热
         </text>
       </svg>
