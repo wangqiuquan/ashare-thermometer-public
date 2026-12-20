@@ -1,0 +1,49 @@
+name: Daily A-Share Market & Blue-Chip Update
+
+on:
+  schedule:
+    # 周一至周五 北京时间 16:30 (UTC 08:30) 与 18:15 (UTC 10:15)
+    - cron: "30 8 * * 1-5"
+    - cron: "15 10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "ashare-market-update"
+  cancel-in-progress: false
+
+jobs:
+  update-market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Fetch A-share market data & rebuild snapshot
+        run: python scripts/update_market.py
+
+      - name: Commit updated market snapshot if changed
+        run: |
+          if git diff --quiet public/data/market-snapshot.json; then
+            echo "Market snapshot unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/market-snapshot.json
+          DATE_STR=$(python -c "import json; print(json.load(open('public/data/market-snapshot.json'))['meta']['latest_trade_date'])")
+          git commit -m "data: update ashare thermometer (${DATE_STR})"
+          git push
