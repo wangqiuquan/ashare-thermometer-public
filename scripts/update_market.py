@@ -77,45 +77,70 @@ INDEX_SPECS: list[dict[str, str]] = [
 
 CORE_BROAD_FOR_THERMOMETER = {"SH000300", "SH000905", "SH000852", "SZ399006", "SZ399317"}
 
-# Exact 30 curated Blue-Chip (11) & White-Horse (19) A-share leaders
+# 50 curated companies across 4 styles:
+#   blue_chip (12) · white_horse (19) · hard_tech (11) · hk_unicorn (8)
 STOCK_POOL: list[dict[str, str]] = [
-    # 1. 红利公用与能源蓝筹 (6)
-    {"code": "600900", "exch": "SH", "name": "长江电力", "style": "blue_chip", "sector": "红利公用与能源"},
-    {"code": "601088", "exch": "SH", "name": "中国神华", "style": "blue_chip", "sector": "红利公用与能源"},
-    {"code": "600938", "exch": "SH", "name": "中国海油", "style": "blue_chip", "sector": "红利公用与能源"},
-    {"code": "600941", "exch": "SH", "name": "中国移动", "style": "blue_chip", "sector": "红利公用与能源"},
-    {"code": "601006", "exch": "SH", "name": "大秦铁路", "style": "blue_chip", "sector": "红利公用与能源"},
-    {"code": "601919", "exch": "SH", "name": "中远海控", "style": "blue_chip", "sector": "红利公用与能源"},
+    # 1. 红利公用与能源蓝筹 (7)
+    {"code": "600900", "exch": "SH", "name": "长江电力", "style": "blue_chip", "sector": "红利公用与能源", "one_liner": "全球最大水电运营商，坐拥长江六座巨型梯级电站。", "moat": "稀缺江河水资源特许经营权，发电成本极低且现金流如收租。"},
+    {"code": "601088", "exch": "SH", "name": "中国神华", "style": "blue_chip", "sector": "红利公用与能源", "one_liner": "国内煤炭开采+铁路运输+发电一体化能源巨无霸。", "moat": "煤电路港全产业链闭环，成本低于同行，高分红稳定器。"},
+    {"code": "600938", "exch": "SH", "name": "中国海油", "style": "blue_chip", "sector": "红利公用与能源", "one_liner": "国内海上原油与天然气开采龙头，出海资产丰富。", "moat": "桶油成本全球第一梯队，油价低谷也能赚钱。"},
+    {"code": "600941", "exch": "SH", "name": "中国移动", "style": "blue_chip", "sector": "红利公用与能源", "one_liner": "全球用户最多的电信与算力网络运营商。", "moat": "十亿级通信网络入口与政企云业务，自由现金流充沛。"},
+    {"code": "601728", "exch": "SH", "name": "中国电信", "style": "blue_chip", "sector": "红利公用与能源", "one_liner": "三大运营商之一，天翼云政企数字化转型先锋。", "moat": "宽带与政务云核心底座，兼具红利防守与AI算力弹性。"},
+    {"code": "601006", "exch": "SH", "name": "大秦铁路", "style": "blue_chip", "sector": "红利公用与能源", "one_liner": "连接山西煤炭基地与港口的西煤东运重载大动脉。", "moat": "核心铁路资产几乎不可复制，传统高股息代表。"},
+    {"code": "601919", "exch": "SH", "name": "中远海控", "style": "blue_chip", "sector": "红利公用与能源", "one_liner": "全球前四集装箱航运巨头，国际贸易晴雨表。", "moat": "规模与全球航线网络优势显著，但业绩随运价强周期波动。"},
     # 2. 大金融蓝筹 (5)
-    {"code": "600036", "exch": "SH", "name": "招商银行", "style": "blue_chip", "sector": "大金融蓝筹"},
-    {"code": "601398", "exch": "SH", "name": "工商银行", "style": "blue_chip", "sector": "大金融蓝筹"},
-    {"code": "601318", "exch": "SH", "name": "中国平安", "style": "blue_chip", "sector": "大金融蓝筹"},
-    {"code": "600030", "exch": "SH", "name": "中信证券", "style": "blue_chip", "sector": "大金融蓝筹"},
-    {"code": "601166", "exch": "SH", "name": "兴业银行", "style": "blue_chip", "sector": "大金融蓝筹"},
+    {"code": "600036", "exch": "SH", "name": "招商银行", "style": "blue_chip", "sector": "大金融蓝筹", "one_liner": "中国零售银行与财富管理标杆，服务高净值人群。", "moat": "低成本活期存款与优质零售客户黏性，资产质量领先同业。"},
+    {"code": "601398", "exch": "SH", "name": "工商银行", "style": "blue_chip", "sector": "大金融蓝筹", "one_liner": "全球资产规模最大的国有商业银行。", "moat": "国家级信用背书与庞大网点体系，典型低波动分红压舱石。"},
+    {"code": "601318", "exch": "SH", "name": "中国平安", "style": "blue_chip", "sector": "大金融蓝筹", "one_liner": "涵盖寿险、产险、银行与医疗养老的综合金融巨头。", "moat": "综合金融交叉销售与庞大代理人/客群底座。"},
+    {"code": "600030", "exch": "SH", "name": "中信证券", "style": "blue_chip", "sector": "大金融蓝筹", "one_liner": "中国投行、经纪、资管全牌照券商一哥。", "moat": "机构客户与投行承销龙头，牛市弹性大、行业整合受益者。"},
+    {"code": "601166", "exch": "SH", "name": "兴业银行", "style": "blue_chip", "sector": "大金融蓝筹", "one_liner": "商行+投行特色鲜明的股份制银行，绿色金融领先。", "moat": "同业与绿色信贷先发优势，估值常年偏低、股息率可观。"},
     # 3. 消费白马 (6)
-    {"code": "600519", "exch": "SH", "name": "贵州茅台", "style": "white_horse", "sector": "消费白马"},
-    {"code": "000858", "exch": "SZ", "name": "五粮液", "style": "white_horse", "sector": "消费白马"},
-    {"code": "000333", "exch": "SZ", "name": "美的集团", "style": "white_horse", "sector": "消费白马"},
-    {"code": "600690", "exch": "SH", "name": "海尔智家", "style": "white_horse", "sector": "消费白马"},
-    {"code": "600887", "exch": "SH", "name": "伊利股份", "style": "white_horse", "sector": "消费白马"},
-    {"code": "603288", "exch": "SH", "name": "海天味业", "style": "white_horse", "sector": "消费白马"},
+    {"code": "600519", "exch": "SH", "name": "贵州茅台", "style": "white_horse", "sector": "消费白马", "one_liner": "中国高端白酒绝对图腾，稀缺社交与收藏属性。", "moat": "赤水河产区地理壁垒+极强品牌定价权，毛利率常年超90%。"},
+    {"code": "000858", "exch": "SZ", "name": "五粮液", "style": "white_horse", "sector": "消费白马", "one_liner": "浓香型高端白酒龙头，千元价格带主力品牌。", "moat": "明清古窖池群与全国渠道力，仅次于茅台的第二品牌心智。"},
+    {"code": "000333", "exch": "SZ", "name": "美的集团", "style": "white_horse", "sector": "消费白马", "one_liner": "全球化家电巨头，同时布局工业自动化与机器人。", "moat": "极致制造效率+全球研发渠道网络，连续多年稳定分红回购。"},
+    {"code": "600690", "exch": "SH", "name": "海尔智家", "style": "white_horse", "sector": "消费白马", "one_liner": "全球白电出海先锋，卡萨帝高端品牌领跑国内。", "moat": "海外自主品牌收购整合成功，冰洗全球市占率领先。"},
+    {"code": "600887", "exch": "SH", "name": "伊利股份", "style": "white_horse", "sector": "消费白马", "one_liner": "亚洲最大乳业巨头，液态奶、奶粉、冷饮全品类。", "moat": "全国冷链与下沉渠道网络极深，必需消费现金流稳健。"},
+    {"code": "603288", "exch": "SH", "name": "海天味业", "style": "white_horse", "sector": "消费白马", "one_liner": "中国酱油与调味品绝对龙头，餐饮渠道无处不在。", "moat": "餐饮端高切换成本与规模采购优势，品牌心智稳固。"},
     # 4. 医药白马 (4)
-    {"code": "300760", "exch": "SZ", "name": "迈瑞医疗", "style": "white_horse", "sector": "医药白马"},
-    {"code": "600276", "exch": "SH", "name": "恒瑞医药", "style": "white_horse", "sector": "医药白马"},
-    {"code": "600436", "exch": "SH", "name": "片仔癀", "style": "white_horse", "sector": "医药白马"},
-    {"code": "603259", "exch": "SH", "name": "药明康德", "style": "white_horse", "sector": "医药白马"},
+    {"code": "300760", "exch": "SZ", "name": "迈瑞医疗", "style": "white_horse", "sector": "医药白马", "one_liner": "中国医疗器械一哥，覆盖监护、彩超与体外诊断。", "moat": "高研发投入+全球医院装机口碑，持续国产替代与出海。"},
+    {"code": "600276", "exch": "SH", "name": "恒瑞医药", "style": "white_horse", "sector": "医药白马", "one_liner": "国内创新药与肿瘤药研发领军企业。", "moat": "庞大的临床管线与全国医院销售网络，正加速创新药出海。"},
+    {"code": "600436", "exch": "SH", "name": "片仔癀", "style": "white_horse", "sector": "医药白马", "one_liner": "拥有国家绝密配方的稀缺名贵中药品牌。", "moat": "独家绝密配方壁垒与高端健康礼品属性，提价能力强。"},
+    {"code": "603259", "exch": "SH", "name": "药明康德", "style": "white_horse", "sector": "医药白马", "one_liner": "全球领先的新药研发与生产外包服务（CXO）平台。", "moat": "工程师红利+全流程一体化研发效率，客户粘性高但受地缘影响。"},
     # 5. 高端制造与科技白马 (6)
-    {"code": "300750", "exch": "SZ", "name": "宁德时代", "style": "white_horse", "sector": "高端制造与科技"},
-    {"code": "002594", "exch": "SZ", "name": "比亚迪", "style": "white_horse", "sector": "高端制造与科技"},
-    {"code": "600660", "exch": "SH", "name": "福耀玻璃", "style": "white_horse", "sector": "高端制造与科技"},
-    {"code": "300124", "exch": "SZ", "name": "汇川技术", "style": "white_horse", "sector": "高端制造与科技"},
-    {"code": "002475", "exch": "SZ", "name": "立讯精密", "style": "white_horse", "sector": "高端制造与科技"},
-    {"code": "002415", "exch": "SZ", "name": "海康威视", "style": "white_horse", "sector": "高端制造与科技"},
+    {"code": "300750", "exch": "SZ", "name": "宁德时代", "style": "white_horse", "sector": "高端制造与科技", "one_liner": "全球动力电池与储能电池双料冠军。", "moat": "技术迭代、良率控制与全球头部车企供应链深度绑定。"},
+    {"code": "002594", "exch": "SZ", "name": "比亚迪", "style": "white_horse", "sector": "高端制造与科技", "one_liner": "全球新能源汽车销量冠军，自研电池与智驾全栈。", "moat": "极致垂直整合成本优势+爆款产品周期与出海扩张。"},
+    {"code": "600660", "exch": "SH", "name": "福耀玻璃", "style": "white_horse", "sector": "高端制造与科技", "one_liner": "全球汽车玻璃绝对霸主，市占率超过三成。", "moat": "全球工厂贴近车企配套，高附加值天幕/HUD玻璃带动单车价值提升。"},
+    {"code": "300124", "exch": "SZ", "name": "汇川技术", "style": "white_horse", "sector": "高端制造与科技", "one_liner": "中国工业自动化（工控+伺服+新能源车电驱）龙头。", "moat": "快速响应定制服务+持续替代外资工控巨头的工程实力。"},
+    {"code": "002475", "exch": "SZ", "name": "立讯精密", "style": "white_horse", "sector": "高端制造与科技", "one_liner": "消费电子精密制造龙头，加速切入汽车电子与AI互联。", "moat": "顶级精益制造与客户协同研发能力，绑定全球核心硬件大厂。"},
+    {"code": "002415", "exch": "SZ", "name": "海康威视", "style": "white_horse", "sector": "高端制造与科技", "one_liner": "全球智能物联与安防视觉设备龙头。", "moat": "软硬件碎片化场景落地能力极强，政企数字化长期受益。"},
     # 6. 资源与化工白马 (3)
-    {"code": "601899", "exch": "SH", "name": "紫金矿业", "style": "white_horse", "sector": "资源与化工"},
-    {"code": "600309", "exch": "SH", "name": "万华化学", "style": "white_horse", "sector": "资源与化工"},
-    {"code": "601225", "exch": "SH", "name": "陕西煤业", "style": "white_horse", "sector": "资源与化工"},
+    {"code": "601899", "exch": "SH", "name": "紫金矿业", "style": "white_horse", "sector": "资源与化工", "one_liner": "全球化铜金矿业巨头，擅长逆周期低价收购矿山。", "moat": "低成本矿山开发工程能力与丰富铜金储量，抗通胀属性强。"},
+    {"code": "600309", "exch": "SH", "name": "万华化学", "style": "white_horse", "sector": "资源与化工", "one_liner": "全球聚氨酯（MDI）霸主，精细化工与新材料平台。", "moat": "核心化工合成技术高壁垒，一体化园区成本全球最低。"},
+    {"code": "601225", "exch": "SH", "name": "陕西煤业", "style": "white_horse", "sector": "资源与化工", "one_liner": "低成本优质动力煤龙头，长期保持高分红比例。", "moat": "陕北优质煤层开采成本极低，现金流强劲、业绩韧性高。"},
+    # 7. A股硬科技与新经济先锋 (11)
+    {"code": "688981", "exch": "SH", "name": "中芯国际", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "中国大陆规模最大、技术最领先的晶圆代工厂。", "moat": "半导体国产替代战略核心资产，资本开支壁垒极高。"},
+    {"code": "688041", "exch": "SH", "name": "海光信息", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "国产高端CPU与AI算力芯片（DCU）领军企业。", "moat": "兼容主流生态的国产算力稀缺标的，受益于信创与AI替代。"},
+    {"code": "002371", "exch": "SZ", "name": "北方华创", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "中国半导体设备平台型龙头，覆盖刻蚀/沉积/清洗。", "moat": "晶圆厂产线扩建核心受益者，设备国产化率持续爬升。"},
+    {"code": "688012", "exch": "SH", "name": "中微公司", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "国产高端半导体刻蚀设备龙头，切入先进制程。", "moat": "等离子体刻蚀技术跻身国际第一梯队，客户导入壁垒深。"},
+    {"code": "688111", "exch": "SH", "name": "金山办公", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "WPS Office 办公软件母公司，AI办公应用先锋。", "moat": "亿级国内办公用户习惯与政企文档格式生态，订阅现金流好。"},
+    {"code": "300308", "exch": "SZ", "name": "中际旭创", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "全球高速光模块龙头，AI算力数据中心核心部件商。", "moat": "深度绑定海外AI云巨头供应链，高速率产品先发优势显著。"},
+    {"code": "601138", "exch": "SH", "name": "工业富联", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "全球AI服务器代工与云端网络设备制造巨头。", "moat": "大规模精密制造与核心客户AI机柜整机交付能力。"},
+    {"code": "300274", "exch": "SZ", "name": "阳光电源", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "全球光伏逆变器与大型储能系统绝对龙头。", "moat": "海外渠道品牌优势与电网级储能集成经验领先全球。"},
+    {"code": "688271", "exch": "SH", "name": "联影医疗", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "国产高端医学影像设备（CT/MRI/PET-CT）领军者。", "moat": "打破外资高端影像垄断，持续突破三甲医院与海外市场。"},
+    {"code": "688169", "exch": "SH", "name": "石头科技", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "全球扫地机器人技术出海先锋，激光导航算法领先。", "moat": "核心导航避障算法与欧美高端渠道口碑，产品力突出。"},
+    {"code": "605499", "exch": "SH", "name": "东鹏饮料", "style": "hard_tech", "sector": "硬科技与新经济", "one_liner": "中国能量饮料高成长冠军，大单品全国化扩张。", "moat": "极致性价比与数百万终端冰柜渠道，现金周转极快。"},
+    # 8. 港股新经济独角兽 (8)
+    {"code": "00700", "exch": "HK", "name": "腾讯控股", "style": "hk_unicorn", "sector": "港股科技独角兽", "one_liner": "微信生态+全球游戏霸主，中国互联网现金牛。", "moat": "十四亿级熟人社交关系链几乎无法复制，AI与广告持续提效。"},
+    {"code": "09988", "exch": "HK", "name": "阿里巴巴", "style": "hk_unicorn", "sector": "港股科技独角兽", "one_liner": "国内电商与阿里云基础设施双龙头。", "moat": "庞大的商家与供应链网络+阿里云国内第一份额，重视回购分红。"},
+    {"code": "01810", "exch": "HK", "name": "小米集团", "style": "hk_unicorn", "sector": "港股科技独角兽", "one_liner": "人车家全生态硬件巨头，手机+AIoT+智能电动车。", "moat": "极致性价比爆品方法论与全球化米粉生态，汽车业务打开新空间。"},
+    {"code": "03690", "exch": "HK", "name": "美团", "style": "hk_unicorn", "sector": "港股科技独角兽", "one_liner": "中国本地生活与即时配送绝对龙头。", "moat": "数百万骑手即时履约网络+高频外卖带低频到店，双边网络效应强。"},
+    {"code": "09992", "exch": "HK", "name": "泡泡玛特", "style": "hk_unicorn", "sector": "港股科技独角兽", "one_liner": "中国潮流玩具IP出海独角兽，LABUBU等爆款风靡全球。", "moat": "原创IP孵化运营与全球直营情绪消费心智，毛利率极高。"},
+    {"code": "09999", "exch": "HK", "name": "网易", "style": "hk_unicorn", "sector": "港股科技独角兽", "one_liner": "中国精品长青游戏研发巨头，盈利质量极高。", "moat": "梦幻西游等超长生命周期IP与顶级自研工业化能力。"},
+    {"code": "09618", "exch": "HK", "name": "京东集团", "style": "hk_unicorn", "sector": "港股科技独角兽", "one_liner": "自营品质电商与全国仓配物流基础设施龙头。", "moat": "自建仓储物流体验壁垒极深，3C家电正品心智稳固。"},
+    {"code": "01024", "exch": "HK", "name": "快手", "style": "hk_unicorn", "sector": "港股科技独角兽", "one_liner": "国民级短视频社区与直播电商平台，可灵AI视频出海。", "moat": "高粘性下沉及老铁信任社区，AI视频大模型带来新增长曲线。"},
 ]
+
+HK_F10_URL = "https://datacenter.eastmoney.com/securities/api/data/v1/get"
 
 
 def _http_get(
@@ -710,7 +735,10 @@ def fetch_market_breadth(client: httpx.Client) -> dict[str, Any]:
 
 def fetch_tencent_quotes(client: httpx.Client, pool: list[dict[str, str]]) -> dict[str, dict[str, float]]:
     out: dict[str, dict[str, float]] = {}
-    syms = ",".join(f"{s['exch'].lower()}{s['code']}" for s in pool)
+    a_pool = [s for s in pool if s["exch"] in {"SH", "SZ"}]
+    if not a_pool:
+        return out
+    syms = ",".join(f"{s['exch'].lower()}{s['code']}" for s in a_pool)
     try:
         r = _http_get(client, TENCENT_QUOTE_URL.format(syms=syms), retries=2)
         for line in r.text.splitlines():
@@ -731,6 +759,209 @@ def fetch_tencent_quotes(client: httpx.Client, pool: list[dict[str, str]]) -> di
     except Exception:  # noqa: BLE001
         pass
     return out
+
+
+def fetch_hk_tencent_quotes(client: httpx.Client, hk_pool: list[dict[str, str]]) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    if not hk_pool:
+        return out
+    syms = ",".join(f"hk{s['code']}" for s in hk_pool)
+    try:
+        r = _http_get(client, TENCENT_QUOTE_URL.format(syms=syms), retries=2)
+        for line in r.text.splitlines():
+            if '="' not in line:
+                continue
+            parts = line.split('="', 1)[1].rstrip('";').split("~")
+            if len(parts) < 59:
+                continue
+            code = parts[2]
+            px = _safe_float(parts[3])
+            if px is None or px <= 0:
+                continue
+            dt_raw = str(parts[30] or "")[:10].replace("/", "-")
+            pe_val = _safe_float(parts[57])
+            if pe_val is None or pe_val == 0:
+                pe_val = _safe_float(parts[39])
+            out[code] = {
+                "price": px,
+                "change_1d": (_safe_float(parts[32]) or 0.0) / 100.0,
+                "pe_ttm": pe_val,
+                "pb_mrq": _safe_float(parts[58]),
+                "market_cap_yi": _safe_float(parts[45]) or 0.0,
+                "div_yield": (_safe_float(parts[47]) or 0.0) / 100.0 if _safe_float(parts[47]) is not None else None,
+                "date": dt_raw if len(dt_raw) == 10 else "",
+            }
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def fetch_hk_weekly_kline(client: httpx.Client, code: str, count: int = 260) -> list[dict[str, Any]]:
+    sym = f"hk{code}"
+    url = f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={sym},week,,,{count},qfq"
+    r = _http_get(client, url, retries=2)
+    payload = ((r.json().get("data") or {}).get(sym)) or {}
+    klines = payload.get("qfqweek") or payload.get("week") or []
+    out: list[dict[str, Any]] = []
+    for row in klines:
+        if not isinstance(row, list) or len(row) < 3:
+            continue
+        td = str(row[0])[:10]
+        close = _safe_float(row[2])
+        if td and close is not None and close > 0:
+            out.append({"d": td, "px": round(close, 2)})
+    return out
+
+
+def parse_hk_financials(raw_rows: list[dict[str, Any]], limit: int = 8) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in raw_rows[:limit]:
+        rd = str(row.get("REPORT_DATE") or "")[:10]
+        if not rd:
+            continue
+        rev = _safe_float(row.get("OPERATE_INCOME"))
+        np_val = _safe_float(row.get("HOLDER_PROFIT"))
+        out.append({
+            "report_date": rd,
+            "period": format_report_label(rd),
+            "revenue_yi": round(rev / 1e8, 2) if rev is not None else None,
+            "revenue_yoy": round((_safe_float(row.get("OPERATE_INCOME_YOY")) or 0.0) / 100.0, 4) if row.get("OPERATE_INCOME_YOY") is not None else None,
+            "profit_yi": round(np_val / 1e8, 2) if np_val is not None else None,
+            "profit_yoy": round((_safe_float(row.get("HOLDER_PROFIT_YOY")) or 0.0) / 100.0, 4) if row.get("HOLDER_PROFIT_YOY") is not None else None,
+            "roe": round((_safe_float(row.get("ROE_AVG")) or 0.0) / 100.0, 4) if row.get("ROE_AVG") is not None else None,
+            "gross_margin": round((_safe_float(row.get("GROSS_PROFIT_RATIO")) or 0.0) / 100.0, 4) if row.get("GROSS_PROFIT_RATIO") is not None else None,
+            "net_margin": round((_safe_float(row.get("NET_PROFIT_RATIO")) or 0.0) / 100.0, 4) if row.get("NET_PROFIT_RATIO") is not None else None,
+            "debt_ratio": round((_safe_float(row.get("DEBT_ASSET_RATIO")) or 0.0) / 100.0, 4) if row.get("DEBT_ASSET_RATIO") is not None else None,
+            "eps": round(_safe_float(row.get("BASIC_EPS")), 2) if _safe_float(row.get("BASIC_EPS")) is not None else None,
+            "bps": round(_safe_float(row.get("BPS")), 2) if _safe_float(row.get("BPS")) is not None else None,
+        })
+    return out
+
+
+def build_plain_diagnosis(stock: dict[str, Any]) -> dict[str, str]:
+    """Deterministic, plain-Chinese 4-dimension health check for non-specialist readers."""
+    pe_pct = stock.get("pe_5y_pct")
+    price_pct = stock.get("price_5y_pct")
+    pe_cur = stock.get("pe_ttm")
+    ann_roe = stock.get("ann_roe")
+    style = stock.get("style") or "white_horse"
+    sector = stock.get("sector") or ""
+    latest_fin = (stock.get("financials") or [None])[0]
+
+    # 1. Valuation ("贵不贵")
+    if pe_cur is not None and pe_cur < 0:
+        val_badge, val_tone = "亏损高波", "warn"
+        val_text = "目前近一年整体仍处于亏损或盈利极薄状态，不能简单用市盈率判断是否便宜。"
+    else:
+        pct_ref = pe_pct if pe_pct is not None else price_pct
+        pct_label = "估值" if pe_pct is not None else "5年股价位置"
+        if pct_ref is None:
+            val_badge, val_tone = "待观察", "mid"
+            val_text = "暂无足够历史估值样本，建议结合业绩增速一起观察。"
+        elif pct_ref <= 0.30:
+            val_badge, val_tone = "便宜", "low"
+            val_text = f"当前{pct_label}处于近5年最低的 {round(pct_ref * 100)}% 区间，历史上这个位置赔率偏有利。"
+        elif pct_ref <= 0.70:
+            val_badge, val_tone = "合理", "mid"
+            val_text = f"当前{pct_label}处于近5年 {round(pct_ref * 100)}% 位置，不贵不便宜，属于常态区间。"
+        else:
+            val_badge, val_tone = "偏贵", "high"
+            val_text = f"当前{pct_label}处于近5年偏高的 {round(pct_ref * 100)}% 位置，追高容易买在情绪高点。"
+
+    # 2. Profitability ("赚不赚钱")
+    gm = latest_fin.get("gross_margin") if latest_fin else None
+    if ann_roe is None:
+        prof_badge, prof_tone = "待观察", "mid"
+        prof_text = "最新财报暂缺 ROE（净资产收益率）数据。"
+    elif ann_roe >= 0.20:
+        prof_badge, prof_tone = "印钞机级", "low"
+        prof_text = f"按最新报告年化估算，股东每投入 100 元一年大约能赚 {ann_roe * 100:.1f} 元{f'，毛利率 {gm * 100:.0f}%' if gm else ''}，赚钱效率顶尖。"
+    elif ann_roe >= 0.12:
+        prof_badge, prof_tone = "赚钱能力强", "low"
+        prof_text = f"年化 ROE 约 {ann_roe * 100:.1f}%（股东每投100元约赚 {ann_roe * 100:.1f} 元），属于长期优秀水平。"
+    elif ann_roe >= 0.06:
+        prof_badge, prof_tone = "盈利稳健", "mid"
+        prof_text = f"年化 ROE 约 {ann_roe * 100:.1f}%，盈利稳定但爆发力一般，更看重分红或估值便宜。"
+    else:
+        prof_badge, prof_tone = "盈利偏弱", "warn"
+        prof_text = f"年化 ROE 仅 {ann_roe * 100:.1f}%，资金回报偏低，需关注基本面何时拐点。"
+
+    # 3. Growth ("增不增长")
+    rev_yoy = latest_fin.get("revenue_yoy") if latest_fin else None
+    prof_yoy = latest_fin.get("profit_yoy") if latest_fin else None
+    if rev_yoy is None or prof_yoy is None:
+        grow_badge, grow_tone = "待观察", "mid"
+        grow_text = "暂无最新营收/利润同比数据。"
+    elif rev_yoy > 0.10 and prof_yoy > 0.10:
+        grow_badge, grow_tone = "高速双增", "low"
+        grow_text = f"生意规模同比 +{rev_yoy * 100:.1f}%、净利润 +{prof_yoy * 100:.1f}%，收入和利润都在明显扩张。"
+    elif rev_yoy >= 0 and prof_yoy >= 0:
+        grow_badge, grow_tone = "稳健双增", "low"
+        grow_text = f"营收同比 +{rev_yoy * 100:.1f}%、利润 +{prof_yoy * 100:.1f}%，经营保持正增长。"
+    elif rev_yoy >= 0 and prof_yoy < 0:
+        grow_badge, grow_tone = "增收不增利", "warn"
+        grow_text = f"销售额 +{rev_yoy * 100:.1f}% 但利润 {prof_yoy * 100:.1f}%，说明可能正在打价格战或加大研发投入。"
+    else:
+        grow_badge, grow_tone = "短期承压", "high"
+        grow_text = f"营收 {rev_yoy * 100:.1f}%、利润 {prof_yoy * 100:.1f}%，受行业周期或需求影响暂处于逆风期。"
+
+    # 4. Balance sheet safety ("稳不稳")
+    debt = latest_fin.get("debt_ratio") if latest_fin else None
+    if "大金融" in sector:
+        safe_badge, safe_tone = "金融正常杠杆", "mid"
+        safe_text = "银行/保险/券商靠吸储和资管做生意，负债率 80%–92% 属于行业常态，不代表欠债风险高。"
+    elif debt is None:
+        safe_badge, safe_tone = "待观察", "mid"
+        safe_text = "暂无最新资产负债率数据。"
+    elif debt < 0.40:
+        safe_badge, safe_tone = "财务很稳", "low"
+        safe_text = f"负债率仅 {debt * 100:.1f}%（每 100 元资产里欠债不到 40 元），账上钱足、抗风险能力强。"
+    elif debt < 0.65:
+        safe_badge, safe_tone = "负债适中", "mid"
+        safe_text = f"负债率 {debt * 100:.1f}%，属于实体企业常见安全范围。"
+    else:
+        safe_badge, safe_tone = "留意负债", "warn"
+        safe_text = f"负债率 {debt * 100:.1f}% 偏高，需要结合它的现金流和行业特征（如公用/重资产）一起看。"
+
+    # 5. Plain objective reference hint
+    is_cheap = val_badge == "便宜"
+    is_high_quality = prof_badge in {"印钞机级", "赚钱能力强"}
+    if style == "hard_tech":
+        if is_cheap and grow_badge in {"高速双增", "稳健双增"}:
+            hint = "硬科技估值回到相对低位且仍在增长：可放入关注名单，但科技股波动大，单只宜控制小仓位、分批跟踪。"
+        else:
+            hint = "硬科技成长标的：未来空间大但股价波动剧烈，不适合重仓追高，建议结合大盘温度与行业回调分步观察。"
+    elif style == "hk_unicorn":
+        if is_cheap:
+            hint = "港股科技龙头处于近5年低位区间：赔率相对不错，但港股受外资与汇率影响大，注意分散仓位与耐心持有。"
+        else:
+            hint = "港股新经济核心资产：商业模式强，建议等情绪降温或回调到中低位区间再分批关注。"
+    elif is_cheap and is_high_quality:
+        hint = "典型「好公司 + 好价格」候选：客观估值低且赚钱效率高，值得优先研究并作为分批观察对象。"
+    elif is_high_quality and val_badge == "偏贵":
+        hint = "典型「好公司但偏贵」：生意质量优秀，但当前价格偏高，更适合先加入收藏、耐心等回调出现安全边际。"
+    elif is_cheap and grow_badge in {"短期承压"}:
+        hint = "估值便宜但业绩暂未企稳：需警惕「价值陷阱」，建议等财报营收利润重新转正再加大关注。"
+    elif style == "blue_chip":
+        hint = "稳健红利/蓝筹压舱方向：弹性通常不大，更适合作为组合底仓、看重长期分红与低波动。"
+    else:
+        hint = "质量与估值总体均衡：可按自身风险偏好继续跟踪下一期财报变化，不急于一次性重仓。"
+
+    return {
+        "valuation_badge": val_badge,
+        "valuation_tone": val_tone,
+        "valuation_text": val_text,
+        "profit_badge": prof_badge,
+        "profit_tone": prof_tone,
+        "profit_text": prof_text,
+        "growth_badge": grow_badge,
+        "growth_tone": grow_tone,
+        "growth_text": grow_text,
+        "safety_badge": safe_badge,
+        "safety_tone": safe_tone,
+        "safety_text": safe_text,
+        "action_hint": hint,
+    }
 
 
 def parse_stock_financials(raw_rows: list[dict[str, Any]], limit: int = 8) -> list[dict[str, Any]]:
@@ -780,11 +1011,13 @@ def build_stock_entry(
     pe_hist = [_safe_float(r.get("PE_TTM")) for r in val_rows]
     pe_valid = [v for v in pe_hist if v is not None and 0 < v < 200]
     pb_valid = [v for v in (_safe_float(r.get("PB_MRQ")) for r in val_rows) if v is not None and 0 < v < 40]
+    px_valid = [v for v in (_safe_float(r.get("CLOSE_PRICE")) for r in val_rows) if v is not None and v > 0]
 
     pe_cur = _safe_float(latest.get("PE_TTM"))
     pb_cur = _safe_float(latest.get("PB_MRQ"))
     pe_pct = percentile_rank(pe_valid, pe_cur) if (pe_cur is not None and pe_cur > 0 and pe_valid) else None
     pb_pct = percentile_rank(pb_valid, pb_cur) if (pb_cur is not None and pb_cur > 0 and pb_valid) else None
+    price_5y_pct = percentile_rank(px_valid, close_px) if (close_px > 0 and px_valid) else None
 
     sorted_pe = sorted(pe_valid)
     pe_bands = (
@@ -794,6 +1027,16 @@ def build_stock_entry(
             "p80": round(quantile_value(sorted_pe, 0.8), 2),
         }
         if sorted_pe
+        else {"p20": 0.0, "p50": 0.0, "p80": 0.0}
+    )
+    sorted_px = sorted(px_valid)
+    price_bands = (
+        {
+            "p20": round(quantile_value(sorted_px, 0.2), 2),
+            "p50": round(quantile_value(sorted_px, 0.5), 2),
+            "p80": round(quantile_value(sorted_px, 0.8), 2),
+        }
+        if sorted_px
         else {"p20": 0.0, "p50": 0.0, "p80": 0.0}
     )
 
@@ -827,10 +1070,12 @@ def build_stock_entry(
         tags.append("高ROE")
     if latest_fin and (latest_fin.get("revenue_yoy") or 0) > 0 and (latest_fin.get("profit_yoy") or 0) > 0:
         tags.append("营收利润双增")
-    if latest_fin and latest_fin.get("debt_ratio") is not None and latest_fin["debt_ratio"] < 0.45:
+    if latest_fin and latest_fin.get("debt_ratio") is not None and latest_fin["debt_ratio"] < 0.45 and "大金融" not in spec["sector"]:
         tags.append("低负债稳健")
     if spec["style"] == "blue_chip":
         tags.append("红利压舱候选")
+    elif spec["style"] == "hard_tech":
+        tags.append("硬科技先锋")
 
     # Transparent 0-100 fundamentals x valuation reference score
     val_score = 50.0
@@ -843,12 +1088,15 @@ def build_stock_entry(
     ref_score = round(val_score * 0.45 + roe_score * 0.30 + growth_score * 0.25, 1)
 
     mcap = _safe_float(latest.get("TOTAL_MARKET_CAP"))
-    return {
+    entry: dict[str, Any] = {
         "code": spec["code"],
         "exch": spec["exch"],
+        "currency": "CNY",
         "name": spec["name"],
         "style": spec["style"],
         "sector": spec["sector"],
+        "one_liner": spec.get("one_liner", ""),
+        "moat": spec.get("moat", ""),
         "date": str(latest.get("TRADE_DATE") or "")[:10],
         "price": round(close_px, 2),
         "change_1d": round(chg_1d, 4),
@@ -857,6 +1105,8 @@ def build_stock_entry(
         "pe_5y_pct": pe_pct,
         "pb_mrq": round(pb_cur, 2) if pb_cur is not None else None,
         "pb_5y_pct": pb_pct,
+        "price_5y_pct": price_5y_pct,
+        "price_bands": price_bands,
         "ps_ttm": round(_safe_float(latest.get("PS_TTM")), 2) if _safe_float(latest.get("PS_TTM")) is not None else None,
         "pcf_ttm": round(_safe_float(latest.get("PCF_OCF_TTM")), 2) if _safe_float(latest.get("PCF_OCF_TTM")) is not None else None,
         "pe_bands": pe_bands,
@@ -866,6 +1116,100 @@ def build_stock_entry(
         "tags": tags,
         "ref_score": ref_score,
     }
+    entry["plain_diagnosis"] = build_plain_diagnosis(entry)
+    return entry
+
+
+def build_hk_stock_entry(
+    spec: dict[str, str],
+    hk_quote: dict[str, Any] | None,
+    weekly_pts: list[dict[str, Any]],
+    fin_rows: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    if not hk_quote and not weekly_pts:
+        return None
+    close_px = float((hk_quote or {}).get("price") or (weekly_pts[-1]["px"] if weekly_pts else 0.0))
+    if close_px <= 0:
+        return None
+    chg_1d = float((hk_quote or {}).get("change_1d") or 0.0)
+    pe_cur = (hk_quote or {}).get("pe_ttm")
+    pb_cur = (hk_quote or {}).get("pb_mrq")
+    mcap_yi = float((hk_quote or {}).get("market_cap_yi") or 0.0)
+    dt_str = str((hk_quote or {}).get("date") or (weekly_pts[-1]["d"] if weekly_pts else ""))
+
+    px_hist = [float(p["px"]) for p in weekly_pts if p.get("px") and p["px"] > 0]
+    price_5y_pct = percentile_rank(px_hist, close_px) if px_hist else None
+    sorted_px = sorted(px_hist)
+    price_bands = (
+        {
+            "p20": round(quantile_value(sorted_px, 0.2), 2),
+            "p50": round(quantile_value(sorted_px, 0.5), 2),
+            "p80": round(quantile_value(sorted_px, 0.8), 2),
+        }
+        if sorted_px
+        else {"p20": 0.0, "p50": 0.0, "p80": 0.0}
+    )
+
+    step = max(1, len(weekly_pts) // 65)
+    sampled = weekly_pts[::step] if weekly_pts else []
+    if weekly_pts and sampled and sampled[-1]["d"] != weekly_pts[-1]["d"]:
+        sampled.append(weekly_pts[-1])
+    val_series = [{"d": p["d"], "px": p["px"], "pe": None, "pb": None} for p in sampled]
+
+    financials = parse_hk_financials(fin_rows, limit=8)
+    latest_fin = financials[0] if financials else None
+    ann_roe = None
+    if latest_fin and latest_fin["roe"] is not None:
+        md = latest_fin["report_date"][5:10]
+        mult = {"03-31": 4.0, "06-30": 2.0, "09-30": 4.0 / 3.0, "12-31": 1.0}.get(md, 1.0)
+        ann_roe = round(latest_fin["roe"] * mult, 4)
+
+    tags: list[str] = ["港股独角兽"]
+    if price_5y_pct is not None and price_5y_pct <= 0.30:
+        tags.append("5年低估")
+    if ann_roe is not None and ann_roe >= 0.15:
+        tags.append("高ROE")
+    if latest_fin and (latest_fin.get("revenue_yoy") or 0) > 0 and (latest_fin.get("profit_yoy") or 0) > 0:
+        tags.append("营收利润双增")
+    if latest_fin and latest_fin.get("debt_ratio") is not None and latest_fin["debt_ratio"] < 0.45:
+        tags.append("低负债稳健")
+
+    val_score = (1.0 - price_5y_pct) * 100.0 if price_5y_pct is not None else 50.0
+    roe_score = min(100.0, max(0.0, (ann_roe or 0.08) / 0.25 * 100.0))
+    growth_val = ((latest_fin.get("revenue_yoy") or 0.0) + (latest_fin.get("profit_yoy") or 0.0)) / 2.0 if latest_fin else 0.0
+    growth_score = min(100.0, max(0.0, 50.0 + growth_val * 200.0))
+    ref_score = round(val_score * 0.45 + roe_score * 0.30 + growth_score * 0.25, 1)
+
+    entry: dict[str, Any] = {
+        "code": spec["code"],
+        "exch": "HK",
+        "currency": "HKD",
+        "name": spec["name"],
+        "style": spec["style"],
+        "sector": spec["sector"],
+        "one_liner": spec.get("one_liner", ""),
+        "moat": spec.get("moat", ""),
+        "date": dt_str,
+        "price": round(close_px, 2),
+        "change_1d": round(chg_1d, 4),
+        "market_cap_yi": round(mcap_yi, 0),
+        "pe_ttm": round(float(pe_cur), 2) if pe_cur is not None else None,
+        "pe_5y_pct": None,
+        "pb_mrq": round(float(pb_cur), 2) if pb_cur is not None else None,
+        "pb_5y_pct": None,
+        "price_5y_pct": price_5y_pct,
+        "price_bands": price_bands,
+        "ps_ttm": None,
+        "pcf_ttm": None,
+        "pe_bands": {"p20": 0.0, "p50": 0.0, "p80": 0.0},
+        "val_series": val_series,
+        "financials": financials,
+        "ann_roe": ann_roe,
+        "tags": tags,
+        "ref_score": ref_score,
+    }
+    entry["plain_diagnosis"] = build_plain_diagnosis(entry)
+    return entry
 
 
 def write_snapshot_atomic(snapshot: dict[str, Any], target_path: Path = OUTPUT_PATH) -> None:
@@ -873,7 +1217,7 @@ def write_snapshot_atomic(snapshot: dict[str, Any], target_path: Path = OUTPUT_P
     new_idx_cnt = len(snapshot.get("indices") or [])
     new_stk_cnt = len(snapshot.get("stocks") or [])
     new_erp_cnt = len((snapshot.get("erp") or {}).get("series") or [])
-    if new_idx_cnt < 15 or new_stk_cnt < 24:
+    if new_idx_cnt < 15 or new_stk_cnt < 38:
         raise RuntimeError(f"Refusing to write degraded market snapshot: indices={new_idx_cnt}, stocks={new_stk_cnt}")
     if new_erp_cnt < 10:
         raise RuntimeError(f"Refusing to write degraded market snapshot: erp_series={new_erp_cnt}")
@@ -976,11 +1320,14 @@ def build_snapshot() -> dict[str, Any]:
         # 5. Thermometer
         thermometer = compute_thermometer(indices=indices, erp=erp, breadth=breadth, margin=margin)
 
-        # 6. 30 Blue-chip & White-horse stocks
-        tc_quotes = fetch_tencent_quotes(client, STOCK_POOL)
+        # 6. 50 curated companies: A-share (42) + HK unicorns (8)
+        a_pool = [s for s in STOCK_POOL if s["exch"] in {"SH", "SZ"}]
+        hk_pool = [s for s in STOCK_POOL if s["exch"] == "HK"]
+        tc_quotes = fetch_tencent_quotes(client, a_pool)
+        hk_quotes = fetch_hk_tencent_quotes(client, hk_pool)
         stocks: list[dict[str, Any]] = []
         stock_errors: list[str] = []
-        for spec in STOCK_POOL:
+        for spec in a_pool:
             code = spec["code"]
             try:
                 rv = _http_get(
@@ -1006,8 +1353,38 @@ def build_snapshot() -> dict[str, Any]:
                     stocks.append(entry)
                 else:
                     stock_errors.append(code)
-            except Exception:  # noqa: BLE001
+            except Exception as exc:  # noqa: BLE001
+                print(f"[WARN] A-share stock failed {code} ({spec['name']}): {exc}", file=sys.stderr)
                 stock_errors.append(code)
+
+        for spec in hk_pool:
+            code = spec["code"]
+            try:
+                weekly_pts = fetch_hk_weekly_kline(client, code, count=260)
+                rf_hk = _http_get(
+                    client,
+                    HK_F10_URL,
+                    params={
+                        "reportName": "RPT_HKF10_FN_MAININDICATOR",
+                        "columns": "SECURITY_CODE,REPORT_DATE,OPERATE_INCOME,OPERATE_INCOME_YOY,HOLDER_PROFIT,HOLDER_PROFIT_YOY,ROE_AVG,GROSS_PROFIT_RATIO,NET_PROFIT_RATIO,DEBT_ASSET_RATIO,BASIC_EPS,BPS",
+                        "filter": f'(SECURITY_CODE="{code}")',
+                        "pageSize": 8,
+                        "pageNumber": 1,
+                        "sortColumns": "REPORT_DATE",
+                        "sortTypes": "-1",
+                    },
+                    retries=2,
+                    backoff=0.5,
+                )
+                fin_rows = ((rf_hk.json().get("result") or {}).get("data")) or []
+                entry = build_hk_stock_entry(spec, hk_quotes.get(code), weekly_pts, fin_rows)
+                if entry:
+                    stocks.append(entry)
+                else:
+                    stock_errors.append(f"HK.{code}")
+            except Exception as exc:  # noqa: BLE001
+                print(f"[WARN] HK stock failed {code} ({spec['name']}): {exc}", file=sys.stderr)
+                stock_errors.append(f"HK.{code}")
 
     latest_date = max(
         [i.get("date", "") for i in indices if i.get("date")] + [erp.get("date", ""), treasury_latest.get("date", "")],
@@ -1022,7 +1399,7 @@ def build_snapshot() -> dict[str, Any]:
             "stock_count": len(stocks),
             "stock_errors": stock_errors,
             "sources": ["danjuan_eva", "csindex_official", "cnindex_official", "eastmoney_datacenter", "eastmoney_f10", "sina_finance", "tencent_quote"],
-            "version": "ashare-thermometer-v1",
+            "version": "ashare-thermometer-v2",
         },
         "thermometer": thermometer,
         "treasury": treasury_latest,

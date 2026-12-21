@@ -4,12 +4,13 @@ import { formatTimestamp, loadFavorites, saveFavorites, toneColor } from './form
 import { ThermometerTab } from './components/ThermometerTab';
 import { IndexValuationTab } from './components/IndexValuationTab';
 import { BlueChipTab } from './components/BlueChipTab';
+import { ValueGuideTab } from './components/ValueGuideTab';
 
-type TabKey = 'thermo' | 'indices' | 'stocks';
+type TabKey = 'thermo' | 'indices' | 'stocks' | 'guide';
 
 function parseHashTab(): TabKey {
   const h = window.location.hash.replace('#', '').toLowerCase();
-  if (h === 'indices' || h === 'stocks' || h === 'thermo') return h;
+  if (h === 'indices' || h === 'stocks' || h === 'thermo' || h === 'guide') return h;
   return 'thermo';
 }
 
@@ -81,7 +82,7 @@ export default function App() {
             </span>
             <div className="brand-text">
               <h1>A股市场温度计</h1>
-              <p className="brand-sub">情绪 · 股债ERP · 重点指数估值 · 蓝筹白马财报</p>
+              <p className="brand-sub">大白话解读 · 指数估值 · 50家优质公司 · 价值投资指南</p>
             </div>
           </div>
 
@@ -106,8 +107,15 @@ export default function App() {
               className={`tab-btn ${tab === 'stocks' ? 'active' : ''}`}
               onClick={() => switchTab('stocks')}
             >
-              蓝筹与白马
+              优质公司池
               {snapshot && <span className="tab-count">{snapshot.stocks.length}</span>}
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${tab === 'guide' ? 'active' : ''}`}
+              onClick={() => switchTab('guide')}
+            >
+              价值投资
             </button>
           </nav>
 
@@ -140,7 +148,7 @@ export default function App() {
 
         {snapshot && !loading && !error && (
           <>
-            {tab === 'thermo' && <ThermometerTab snapshot={snapshot} />}
+            {tab === 'thermo' && <ThermometerTab snapshot={snapshot} onOpenGuide={() => switchTab('guide')} />}
             {tab === 'indices' && <IndexValuationTab indices={snapshot.indices} />}
             {tab === 'stocks' && (
               <BlueChipTab
@@ -148,6 +156,9 @@ export default function App() {
                 favorites={favorites}
                 onToggleFav={toggleFav}
               />
+            )}
+            {tab === 'guide' && (
+              <ValueGuideTab snapshot={snapshot} onJumpTab={(t) => switchTab(t)} />
             )}
           </>
         )}
@@ -157,16 +168,16 @@ export default function App() {
         <div className="footer-inner">
           <div className="footer-sources">
             <strong>数据来源：</strong>
-            蛋卷基金指数估值 · 中证指数官网 · 国证指数官网 · 东方财富数据中心/F10 · 新浪财经 · 腾讯行情
+            蛋卷基金指数估值 · 中证指数官网 · 国证指数官网 · 东方财富数据中心/F10（A股+港股） · 新浪财经 · 腾讯行情
           </div>
           {snapshot && (
             <div className="footer-updated">
               快照生成：{formatTimestamp(snapshot.meta.generated_at)} (北京时间) · 覆盖{' '}
-              {snapshot.meta.index_count} 只指数 / {snapshot.meta.stock_count} 只核心龙头
+              {snapshot.meta.index_count} 只指数 / {snapshot.meta.stock_count} 家优质公司（含硬科技与港股独角兽）
             </div>
           )}
           <div className="footer-disclaimer">
-            免责声明：本页面所有指标、温度计与参考评分均为公开客观数据的统计整理，仅供研究学习参考，不构成任何投资建议或买卖依据。
+            免责声明：本页面所有温度计、大白话解读、配置示例与参考评分均为公开客观数据的统计整理与价值投资科普，仅供学习研究参考，不构成具体买卖指令或收益保证。
           </div>
         </div>
       </footer>

@@ -2,7 +2,7 @@ export type Tone = 'cold' | 'cool' | 'neutral' | 'warm' | 'hot';
 
 export type IndexGroup = 'broad' | 'dividend_style' | 'sector' | 'hk';
 
-export type StockStyle = 'blue_chip' | 'white_horse';
+export type StockStyle = 'blue_chip' | 'white_horse' | 'hard_tech' | 'hk_unicorn';
 
 export interface SnapshotMeta {
   generated_at: string;
@@ -121,7 +121,7 @@ export interface StockValPoint {
   pb: number | null;
 }
 
-export interface StockPeBands {
+export interface StockBands {
   p20: number;
   p50: number;
   p80: number;
@@ -142,12 +142,31 @@ export interface StockFinancial {
   bps: number | null;
 }
 
+export interface PlainDiagnosis {
+  valuation_badge: string;
+  valuation_tone: 'low' | 'mid' | 'high' | 'warn';
+  valuation_text: string;
+  profit_badge: string;
+  profit_tone: 'low' | 'mid' | 'high' | 'warn';
+  profit_text: string;
+  growth_badge: string;
+  growth_tone: 'low' | 'mid' | 'high' | 'warn';
+  growth_text: string;
+  safety_badge: string;
+  safety_tone: 'low' | 'mid' | 'high' | 'warn';
+  safety_text: string;
+  action_hint: string;
+}
+
 export interface StockItem {
   code: string;
   exch: string;
+  currency?: 'CNY' | 'HKD';
   name: string;
   style: StockStyle;
   sector: string;
+  one_liner?: string;
+  moat?: string;
   date: string;
   price: number;
   change_1d: number;
@@ -156,14 +175,17 @@ export interface StockItem {
   pe_5y_pct: number | null;
   pb_mrq: number | null;
   pb_5y_pct: number | null;
+  price_5y_pct?: number | null;
+  price_bands?: StockBands;
   ps_ttm: number | null;
   pcf_ttm: number | null;
-  pe_bands: StockPeBands;
+  pe_bands: StockBands;
   val_series: StockValPoint[];
   financials: StockFinancial[];
   ann_roe: number | null;
   tags: string[];
   ref_score: number;
+  plain_diagnosis?: PlainDiagnosis;
 }
 
 export interface MarketSnapshot {

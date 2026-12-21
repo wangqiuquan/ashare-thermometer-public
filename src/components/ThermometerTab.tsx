@@ -4,11 +4,38 @@ import { fmtNum, fmtPct, fmtPctPoint, fmtYi, fmtYiSigned, tempColor, toneColor }
 
 interface Props {
   snapshot: MarketSnapshot;
+  onOpenGuide: () => void;
 }
+
+const GLOSSARY_ITEMS = [
+  {
+    term: '温度计（0°–100°）',
+    plain: '把整个 A 股市场想象成商场打折：0–20° 是「全场清仓甩卖」（极寒，最便宜），20–40° 是「换季打七折」（偏冷，适合慢慢挑），40–60° 是「正常原价」（均衡），60–80° 是「排队涨价」（偏热），80° 以上是「人人疯抢」（过热，小心接盘）。',
+  },
+  {
+    term: 'PE（市盈率）和分位',
+    plain: 'PE 就是「按现在赚的钱，几年能回本」。PE=13 代表约 13 年回本。比 PE 本身更重要的是「历史分位」：比如分位 30%，意思是在过去很多年里，有 70% 的时间都比今天贵，今天算便宜！',
+  },
+  {
+    term: 'PB（市净率）与破净',
+    plain: 'PB = 股价 ÷ 公司净资产（家底）。PB 小于 1 叫「破净」，意思就是卖公司股价还不如把公司拆了卖净资产值钱。破净股越多，说明市场越悲观、越冷。',
+  },
+  {
+    term: '股债性价比（ERP）',
+    plain: '回答一个超简单的问题：「钱放股票里划算，还是买国债躺平划算？」数字越大，说明股票比国债划算很多（通常大于 5% 算比较有吸引力）。',
+  },
+  {
+    term: '两市融资融券余额',
+    plain: '可以理解为「借钱炒股的钱」有多少。大家越亢奋、越敢借钱买股票，这个数字越高（市场容易偏热）；数字在低位说明没人敢借钱，市场偏冷静。',
+  },
+  {
+    term: '均线趋势（20/60/250）',
+    plain: '就是近 1 个月 / 1 个季度 / 1 年大家的平均买入价。价格在均线上方（红）说明短期趋势偏强；在下方（绿）说明多数人浮亏，情绪偏弱，但对定投反而是买在便宜区间。',
+  },
+];
 
 function GaugeSvg({ temp, tone, regime }: { temp: number; tone: MarketSnapshot['thermometer']['tone']; regime: string }) {
   const clamped = Math.max(0, Math.min(100, temp));
-  // Angle goes from 180 deg (left, 0) to 0 deg (right, 100)
   const rad = ((180 - (clamped / 100) * 180) * Math.PI) / 180;
   const cx = 140;
   const cy = 132;
@@ -46,7 +73,6 @@ function GaugeSvg({ temp, tone, regime }: { temp: number; tone: MarketSnapshot['
         {arcSegment(60, 80, '#ea580c')}
         {arcSegment(80, 100, '#dc2626')}
 
-        {/* Subtle tick markers */}
         {[0, 20, 40, 60, 80, 100].map((tick) => {
           const a = ((180 - tick * 1.8) * Math.PI) / 180;
           const x1 = cx + Math.cos(a) * (r + 12);
@@ -65,16 +91,7 @@ function GaugeSvg({ temp, tone, regime }: { temp: number; tone: MarketSnapshot['
           );
         })}
 
-        {/* Needle */}
-        <line
-          x1={cx}
-          y1={cy}
-          x2={nx}
-          y2={ny}
-          stroke="#0f172a"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
+        <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#0f172a" strokeWidth="3.5" strokeLinecap="round" />
         <circle cx={cx} cy={cy} r="7" fill="#0f172a" />
         <circle cx={cx} cy={cy} r="3" fill="#ffffff" />
 
@@ -104,12 +121,7 @@ function ErpChart({ erp }: { erp: MarketSnapshot['erp'] }) {
     const innerW = W - padL - padR;
     const innerH = H - padT - padB;
 
-    const vals = [
-      ...series.map((p) => p.erp),
-      erp.plus1,
-      erp.minus1,
-      erp.mean,
-    ];
+    const vals = [...series.map((p) => p.erp), erp.plus1, erp.minus1, erp.mean];
     const minV = Math.min(...vals) - 0.004;
     const maxV = Math.max(...vals) + 0.004;
     const span = Math.max(0.01, maxV - minV);
@@ -129,10 +141,7 @@ function ErpChart({ erp }: { erp: MarketSnapshot['erp'] }) {
     return { W, H, padL, padR, padT, padB, innerW, innerH, xOf, yOf, pathD, areaD, ticks, xTicks };
   }, [series, erp.mean, erp.plus1, erp.minus1]);
 
-  if (!chart) {
-    return <div className="empty-inline">暂无 ERP 历史序列</div>;
-  }
-
+  if (!chart) return <div className="empty-inline">暂无 ERP 历史序列</div>;
   const activePt = hoverIdx !== null ? series[hoverIdx] : series[series.length - 1];
 
   return (
@@ -140,13 +149,13 @@ function ErpChart({ erp }: { erp: MarketSnapshot['erp'] }) {
       <div className="chart-legend-row">
         <div className="chart-active-readout">
           <span className="mono">{activePt.d}</span>
-          <span>ERP <strong className="mono">{(activePt.erp * 100).toFixed(2)}%</strong></span>
+          <span>性价比 <strong className="mono">{(activePt.erp * 100).toFixed(2)}%</strong></span>
           <span>沪深300 PE <strong className="mono">{activePt.pe.toFixed(2)}</strong></span>
           <span>10Y国债 <strong className="mono">{activePt.cn10y.toFixed(2)}%</strong></span>
         </div>
         <div className="legend-chips">
-          <span><i className="dot dot-blue" />ERP曲线</span>
-          <span><i className="dash dash-green" />+1σ 机会</span>
+          <span><i className="dot dot-blue" />历史曲线</span>
+          <span><i className="dash dash-green" />+1σ 很划算</span>
           <span><i className="dash dash-gray" />均值</span>
           <span><i className="dash dash-orange" />-1σ 偏贵</span>
         </div>
@@ -183,7 +192,6 @@ function ErpChart({ erp }: { erp: MarketSnapshot['erp'] }) {
           );
         })}
 
-        {/* Mean & +/- 1 std */}
         <line x1={chart.padL} y1={chart.yOf(erp.plus1)} x2={chart.W - chart.padR} y2={chart.yOf(erp.plus1)} stroke="#16a34a" strokeWidth="1.2" strokeDasharray="4 4" />
         <line x1={chart.padL} y1={chart.yOf(erp.mean)} x2={chart.W - chart.padR} y2={chart.yOf(erp.mean)} stroke="#64748b" strokeWidth="1.1" strokeDasharray="3 3" />
         <line x1={chart.padL} y1={chart.yOf(erp.minus1)} x2={chart.W - chart.padR} y2={chart.yOf(erp.minus1)} stroke="#ea580c" strokeWidth="1.2" strokeDasharray="4 4" />
@@ -252,9 +260,47 @@ function MarginSparkline({ series }: { series: MarketSnapshot['margin']['series'
   );
 }
 
-export function ThermometerTab({ snapshot }: Props) {
+function plainVerdict(temp: number, erpPct: number, cn10y: number | null | undefined) {
+  if (temp < 20) {
+    return {
+      headline: '全场打大折：别人恐慌时，反而适合慢慢买',
+      positionRef: '参考股票仓位 75%–85%（分批建仓，留足现金心态稳）',
+      erpSentence: `买沪深300的潜在盈利收益率比 10 年期国债（${cn10y ? cn10y.toFixed(2) : '—'}%）高出 ${(erpPct).toFixed(2)}%，股票性价比极高。`,
+    };
+  }
+  if (temp < 40) {
+    return {
+      headline: '市场在「打折区间」：不用慌，适合按计划分批攒好资产',
+      positionRef: '参考股票仓位 60%–75%（稳健者优先红利/宽基，切忌一次性梭哈）',
+      erpSentence: `买沪深300每年潜在盈利回报比存 10 年期国债（${cn10y ? cn10y.toFixed(2) : '—'}%）多出约 ${(erpPct).toFixed(2)}%，放 3–5 年看股票明显更划算。`,
+    };
+  }
+  if (temp < 60) {
+    return {
+      headline: '市场处于「正常原价」：不贵不便宜，安心拿着好资产即可',
+      positionRef: '参考股票仓位 50%–65%（正常定投，做好股债平衡）',
+      erpSentence: `股票相对国债（${cn10y ? cn10y.toFixed(2) : '—'}%）仍有 ${(erpPct).toFixed(2)}% 的风险补偿，处于历史中枢。`,
+    };
+  }
+  if (temp < 80) {
+    return {
+      headline: '市场开始「排队涨价」：已经赚钱的别太贪，新手别盲目追高',
+      positionRef: '参考股票仓位 35%–50%（可逐步兑现高估热门方向）',
+      erpSentence: `股债差缩小到 ${(erpPct).toFixed(2)}%，股票安全垫变薄，需要多一分谨慎。`,
+    };
+  }
+  return {
+    headline: '人人都在讨论股市：极度拥挤过热，安全第一',
+    positionRef: '参考股票仓位 20%–35%（分批止盈锁定利润）',
+    erpSentence: `股债性价比仅 ${(erpPct).toFixed(2)}%，股票相对国债已偏贵。`,
+  };
+}
+
+export function ThermometerTab({ snapshot, onOpenGuide }: Props) {
   const { thermometer, erp, treasury, breadth, margin } = snapshot;
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
   const accent = toneColor(thermometer.tone);
+  const verdict = plainVerdict(thermometer.temperature, erp.current * 100, treasury.cn10y);
 
   const totalBreadth = Math.max(1, breadth.up_count + breadth.down_count + breadth.flat_count);
   const upPct = (breadth.up_count / totalBreadth) * 100;
@@ -263,13 +309,36 @@ export function ThermometerTab({ snapshot }: Props) {
 
   return (
     <div className="tab-stack">
+      {/* Row 0: 10-Second Plain-Chinese Verdict */}
+      <section className="card verdict-banner" style={{ borderLeftColor: accent }}>
+        <div className="verdict-top">
+          <div>
+            <span className="verdict-kicker">10 秒看懂今天 A 股</span>
+            <h2 className="verdict-title">{verdict.headline}</h2>
+            <p className="verdict-body">
+              当前温度 <strong className="mono" style={{ color: accent }}>{thermometer.temperature.toFixed(1)}°（{thermometer.regime}）</strong>。
+              {verdict.erpSentence}
+            </p>
+            <div className="verdict-chips">
+              <span className="verdict-chip">{verdict.positionRef}</span>
+              <span className="verdict-chip subtle">
+                今天 {breadth.up_count} 只上涨 / {breadth.down_count} 只下跌（{upPct >= 50 ? '情绪偏暖' : '多数股在跌，情绪偏冷'}）
+              </span>
+            </div>
+          </div>
+          <button type="button" className="btn-outline-guide" onClick={onOpenGuide}>
+            看什么是价值投资 →
+          </button>
+        </div>
+      </section>
+
       {/* Row 1: Hero Thermometer + 5 Factor Breakdown */}
       <section className="grid-hero">
         <div className="card hero-gauge-card">
           <div className="card-head">
             <div>
               <h2>A股综合温度计</h2>
-              <p className="card-sub">5 因子公开客观加权 · 0° 极寒 — 100° 过热</p>
+              <p className="card-sub">就像看「打折力度」：温度越低越便宜，越高越疯狂</p>
             </div>
             <span className="regime-badge" style={{ background: `${accent}18`, color: accent, borderColor: `${accent}40` }}>
               {thermometer.regime}
@@ -282,8 +351,8 @@ export function ThermometerTab({ snapshot }: Props) {
         <div className="card">
           <div className="card-head">
             <div>
-              <h2>温度计 5 大因子拆解</h2>
-              <p className="card-sub">透明权重计算，拒绝黑盒情绪打分</p>
+              <h2>为什么是 {thermometer.temperature.toFixed(1)}°？（5 项透明拆解）</h2>
+              <p className="card-sub">每一项越低表示越便宜/越冷，越高表示越贵/越热</p>
             </div>
           </div>
           <div className="factor-list">
@@ -294,7 +363,7 @@ export function ThermometerTab({ snapshot }: Props) {
                   <div className="factor-top">
                     <div className="factor-title">
                       <strong>{f.label}</strong>
-                      <span className="weight-tag">权重 {Math.round(f.weight * 100)}%</span>
+                      <span className="weight-tag">占 {Math.round(f.weight * 100)}%</span>
                     </div>
                     <span className="factor-score mono" style={{ color: c }}>
                       {f.score.toFixed(1)}°
@@ -319,12 +388,12 @@ export function ThermometerTab({ snapshot }: Props) {
         <div className="card">
           <div className="card-head">
             <div>
-              <h2>股债性价比 (ERP) 5 年走势</h2>
-              <p className="card-sub">ERP = 1 / 沪深300 PE-TTM − 10年期国债收益率（越高说明股票越便宜）</p>
+              <h2>股债性价比：现在买股票比买国债划算吗？</h2>
+              <p className="card-sub">线越靠上（接近绿线），说明股票比国债划算很多，历史胜率越高</p>
             </div>
             <div className="erp-summary-pill">
               <span className="mono erp-big">{(erp.current * 100).toFixed(2)}%</span>
-              <span className="muted-sm">历史分位 {Math.round(erp.percentile * 100)}%</span>
+              <span className="muted-sm">比过去 {Math.round(erp.percentile * 100)}% 的时间都划算</span>
             </div>
           </div>
           <ErpChart erp={erp} />
@@ -333,47 +402,47 @@ export function ThermometerTab({ snapshot }: Props) {
         <div className="card treasury-card">
           <div className="card-head">
             <div>
-              <h2>无风险利率锚</h2>
-              <p className="card-sub">中债 / 美债关键期限 ({treasury.date || snapshot.meta.latest_trade_date})</p>
+              <h2>无风险利率（存国债能拿多少）</h2>
+              <p className="card-sub">和股票比收益的「基准尺子」（{treasury.date || snapshot.meta.latest_trade_date}）</p>
             </div>
           </div>
           <div className="kpi-mini-grid">
             <div className="kpi-mini">
-              <span className="kpi-label">CN 2Y</span>
+              <span className="kpi-label">中国 2年国债</span>
               <strong className="mono">{fmtPctPoint(treasury.cn2y)}</strong>
             </div>
             <div className="kpi-mini">
-              <span className="kpi-label">CN 5Y</span>
+              <span className="kpi-label">中国 5年国债</span>
               <strong className="mono">{fmtPctPoint(treasury.cn5y)}</strong>
             </div>
             <div className="kpi-mini kpi-highlight">
-              <span className="kpi-label">CN 10Y</span>
+              <span className="kpi-label">中国 10年国债（锚）</span>
               <strong className="mono">{fmtPctPoint(treasury.cn10y)}</strong>
             </div>
             <div className="kpi-mini">
-              <span className="kpi-label">CN 30Y</span>
+              <span className="kpi-label">中国 30年国债</span>
               <strong className="mono">{fmtPctPoint(treasury.cn30y)}</strong>
             </div>
             <div className="kpi-mini">
-              <span className="kpi-label">US 10Y</span>
+              <span className="kpi-label">美国 10年国债</span>
               <strong className="mono">{fmtPctPoint(treasury.us10y)}</strong>
             </div>
             <div className="kpi-mini">
-              <span className="kpi-label">沪深300盈利收益率</span>
+              <span className="kpi-label">沪深300盈利回报</span>
               <strong className="mono">{fmtPct(erp.earnings_yield)}</strong>
             </div>
           </div>
           <div className="erp-stats-strip">
             <div>
-              <span>5Y 均值</span>
+              <span>5年平均</span>
               <strong className="mono">{(erp.mean * 100).toFixed(2)}%</strong>
             </div>
             <div>
-              <span>+1σ 机会区</span>
+              <span>很划算线(+1σ)</span>
               <strong className="mono up">{(erp.plus1 * 100).toFixed(2)}%</strong>
             </div>
             <div>
-              <span>−1σ 偏贵区</span>
+              <span>偏贵线(−1σ)</span>
               <strong className="mono down">{(erp.minus1 * 100).toFixed(2)}%</strong>
             </div>
           </div>
@@ -384,7 +453,7 @@ export function ThermometerTab({ snapshot }: Props) {
       <section className="sentiment-grid">
         <div className="card">
           <div className="card-head compact">
-            <h3>全A涨跌广度</h3>
+            <h3>今天全市场涨跌（赚钱效应）</h3>
             <span className="muted-sm">共 {breadth.total_stocks} 只</span>
           </div>
           <div className="breadth-nums">
@@ -397,6 +466,9 @@ export function ThermometerTab({ snapshot }: Props) {
             <div className="bb-flat" style={{ width: `${flatPct}%` }} />
             <div className="bb-down" style={{ width: `${downPct}%` }} />
           </div>
+          <p className="muted-sm plain-inline-note">
+            超过 {upPct >= 50 ? '一半' : '少数'} 股票上涨，{upPct >= 50 ? '短线气氛偏活跃' : '多数人今天可能没赚到钱，市场偏谨慎'}。
+          </p>
           <div className="card-foot-row">
             <span>上涨占比 <strong className="mono">{upPct.toFixed(1)}%</strong></span>
             <span>涨停 <strong className="up mono">{breadth.limit_up}</strong> / 跌停 <strong className="down mono">{breadth.limit_down}</strong></span>
@@ -405,44 +477,70 @@ export function ThermometerTab({ snapshot }: Props) {
 
         <div className="card">
           <div className="card-head compact">
-            <h3>成交额与全市场估值</h3>
+            <h3>市场热闹程度与破净</h3>
           </div>
           <div className="stat-big mono">{fmtYi(breadth.turnover_yi)}</div>
-          <p className="muted-sm">全A当日合计成交额（含沪深主板、创业板、科创板）</p>
+          <p className="muted-sm">全 A 股今天合计成交金额（一般 1 万亿以上算活跃，低于 6000 亿算冷清）</p>
           <div className="card-foot-row split">
             <div>
-              <span className="muted-sm">中位数 PE-TTM</span>
-              <strong className="mono">{fmtNum(breadth.median_pe_ttm, 1)}</strong>
+              <span className="muted-sm">中位数PE（回本年限）</span>
+              <strong className="mono">{fmtNum(breadth.median_pe_ttm, 1)} 年</strong>
             </div>
             <div>
-              <span className="muted-sm">破净股数 (PB&lt;1)</span>
-              <strong className="mono">{breadth.broken_net_count} ({(breadth.broken_net_ratio * 100).toFixed(1)}%)</strong>
+              <span className="muted-sm">股价低于净资产(破净)</span>
+              <strong className="mono">{breadth.broken_net_count} 只 ({(breadth.broken_net_ratio * 100).toFixed(1)}%)</strong>
             </div>
           </div>
         </div>
 
         <div className="card">
           <div className="card-head compact">
-            <h3>两市融资融券</h3>
+            <h3>借钱炒股的热度（两融余额）</h3>
             <span className="muted-sm">{margin.date}</span>
           </div>
           <div className="margin-top-row">
             <div>
               <div className="stat-big mono">{fmtYi(margin.balance_yi)}</div>
               <p className="muted-sm">
-                占流通市值 <strong className="mono">{margin.ratio_pct_raw.toFixed(2)}%</strong> · 1Y分位{' '}
+                占流通市值 <strong className="mono">{margin.ratio_pct_raw.toFixed(2)}%</strong> · 1年分位{' '}
                 <strong className="mono">{Math.round(margin.ratio_pct * 100)}%</strong>
               </p>
             </div>
             <MarginSparkline series={margin.series} />
           </div>
           <div className="card-foot-row">
-            <span>近5日融资净买入</span>
+            <span>近5日杠杆资金净流入</span>
             <strong className={`mono ${margin.chg_5d_yi >= 0 ? 'up' : 'down'}`}>
               {fmtYiSigned(margin.chg_5d_yi)}
             </strong>
           </div>
         </div>
+      </section>
+
+      {/* Row 4: Collapsible Plain-Chinese Glossary */}
+      <section className="card glossary-card">
+        <button
+          type="button"
+          className="glossary-toggle"
+          onClick={() => setGlossaryOpen((v) => !v)}
+          aria-expanded={glossaryOpen}
+        >
+          <div>
+            <strong>看不懂专业词？点开「指标小白词典」</strong>
+            <span className="muted-sm">（用买菜、打折、存钱的大白话，1 分钟看懂温度计、PE、PB、ERP、两融）</span>
+          </div>
+          <span className="toggle-pill">{glossaryOpen ? '收起 ▲' : '展开 ▼'}</span>
+        </button>
+        {glossaryOpen && (
+          <div className="glossary-grid">
+            {GLOSSARY_ITEMS.map((g) => (
+              <div key={g.term} className="glossary-item">
+                <h4>{g.term}</h4>
+                <p>{g.plain}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );
